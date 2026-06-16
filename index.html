@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>9-TOPAZ | Science 9 — Newton's Laws of Motion</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<script>tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','sans-serif'],mono:['JetBrains Mono','monospace']}}}}</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:#050507;color:#e2e2e8;overflow-x:hidden}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:#050507}::-webkit-scrollbar-thumb{background:#1e1e2e;border-radius:9px}
+
+/* Animations */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 12px rgba(129,140,248,0.15)}50%{box-shadow:0 0 32px rgba(129,140,248,0.3)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes orbit{from{transform:rotate(0) translateX(80px) rotate(0)}to{transform:rotate(360deg) translateX(80px) rotate(-360deg)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+@keyframes flow{0%{left:-40px}100%{left:100%}}
+@keyframes waveMove{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.anim-up{animation:fadeUp .5s ease both}.d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}.d4{animation-delay:.32s}.d5{animation-delay:.4s}
+.float{animation:float 5s ease-in-out infinite}.float2{animation:float 6s ease-in-out 1s infinite}
+.glow{animation:pulseGlow 3s ease-in-out infinite}
+
+/* Glass */
+.g{background:rgba(12,11,18,.75);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.04)}
+.g2{background:rgba(16,14,24,.5);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.03)}
+.gH{transition:all .2s}.gH:hover{border-color:rgba(129,140,248,.18);transform:translateY(-1px);background:rgba(18,16,28,.9)}
+
+/* Gradients */
+.tg{background:linear-gradient(135deg,#818cf8,#6366f1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;clip-path:text}
+.bg{background:linear-gradient(135deg,#818cf8,#6366f1)}
+.cg{background:linear-gradient(135deg,#22d3ee,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;clip-path:text}
+.cb{background:linear-gradient(135deg,#22d3ee,#06b6d4)}
+.rg{background:linear-gradient(135deg,#fb7185,#f43f5e);-webkit-background-clip:text;-webkit-text-fill-color:transparent;clip-path:text}
+.rb{background:linear-gradient(135deg,#fb7185,#f43f5e)}
+.yg{background:linear-gradient(135deg,#fbbf24,#f59e0b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;clip-path:text}
+.yb{background:linear-gradient(135deg,#fbbf24,#f59e0b)}
+
+/* Sections reveal */
+.sr{opacity:0;transform:translateY(20px);transition:.5s ease}.sv{opacity:1;transform:translateY(0)}
+
+/* Gate */
+#gate{position:fixed;inset:0;z-index:9999;background:#050507;display:flex;align-items:center;justify-content:center;transition:.4s}
+#gate.off{opacity:0;visibility:hidden;pointer-events:none}
+#gate input:focus{outline:none;border-color:rgba(129,140,248,.5);box-shadow:0 0 0 3px rgba(129,140,248,.08)}
+#gate input.err{animation:shake .35s;border-color:rgba(248,113,113,.5)!important}
+#app{opacity:0;transition:.5s ease .15s}#app.on{opacity:1}
+
+/* Nav */
+.navL{position:relative}.navL::after{content:'';position:absolute;bottom:-1px;left:0;width:0;height:2px;background:#818cf8;transition:.2s}.navL:hover::after{width:100%}
+
+/* Equations */
+.eq{font-family:'JetBrains Mono',monospace;font-size:1.5rem;font-weight:700;letter-spacing:2px;text-align:center;padding:20px;border-radius:14px}
+@media(max-width:640px){.eq{font-size:1.1rem;letter-spacing:1px;padding:14px}}
+
+/* Slider */
+input[type=range]{-webkit-appearance:none;width:100%;height:5px;background:rgba(255,255,255,.06);border-radius:9px;outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;cursor:pointer}
+.sl-i::-webkit-slider-thumb{background:#818cf8;box-shadow:0 0 8px rgba(129,140,248,.4)}
+.sl-c::-webkit-slider-thumb{background:#22d3ee;box-shadow:0 0 8px rgba(34,211,238,.4)}
+.sl-o::-webkit-slider-thumb{background:#fb923c;box-shadow:0 0 8px rgba(251,146,60,.4)}
+
+/* Wave canvas */
+.wave-line{height:40px;position:relative;overflow:hidden}
+.wave-inner{display:flex;gap:0;animation:waveMove 3s linear infinite;width:200%}
+
+/* Electron */
+.dot{width:10px;height:10px;border-radius:50%;position:absolute}
+.wire{height:3px;background:rgba(129,140,248,.15);border-radius:2px;position:relative}
+
+/* Quiz */
+.qq{transition:all .15s}.qq:hover:not(.done){border-color:rgba(129,140,248,.25);background:rgba(129,140,248,.03)}
+.qq.ok{border-color:#10b981!important;background:rgba(16,185,129,.06)!important}.qq.no{border-color:#ef4444!important;background:rgba(239,68,68,.06)!important}
+
+/* EM spectrum bar */
+.em-bar{display:flex;border-radius:10px;overflow:hidden;height:28px}
+.em-bar>div{flex:1;transition:flex .3s}
+.em-bar>div:hover{flex:1.8}
+
+.divider{height:1px;background:linear-gradient(90deg,transparent,rgba(129,140,248,.1),transparent)}
+</style>
+</head>
+<body>
+
+<!-- ====== GATE ====== -->
+<div id="gate">
+<div class="absolute inset-0"><div class="absolute w-72 h-72 bg-indigo-500/4 rounded-full blur-3xl top-1/3 left-1/4 float"></div><div class="absolute w-56 h-56 bg-violet-500/4 rounded-full blur-3xl bottom-1/3 right-1/4 float2"></div></div>
+<div class="relative z-10 text-center px-5 w-full max-w-[280px]">
+<img src="https://z-cdn-media.chatglm.cn/files/c4d25cf6-95e6-4ffb-855c-5a49be0569e3.jpg?auth_key=1881512784-a706d6f2bbe046d6b8d4e9b4703c53bb-0-3bc2e23740518d82c457efaf7290f646" class="w-20 h-20 rounded-full object-cover mx-auto mb-4 ring-2 ring-indigo-400/25 glow">
+<h1 class="font-extrabold text-2xl tg mb-0.5">9-TOPAZ</h1>
+<p class="text-[11px] text-slate-500 mb-5">Science 9 — Laws of Motion</p>
+<div class="g rounded-2xl p-5" style="border-color:rgba(129,140,248,.06)">
+<div class="flex items-center justify-center gap-1.5 mb-3"><span class="iconify text-indigo-400" data-icon="solar:lock-keyhole-bold-duotone"></span><span class="text-sm font-semibold">Login</span></div>
+<input type="password" id="pc" placeholder="Enter passcode" autocomplete="off" class="w-full bg-white/[.03] border border-white/10 rounded-lg px-3 py-2 text-sm text-white placeholder-slate-600 transition mb-0.5">
+<div id="err" class="text-red-400 text-[10px] h-3.5 opacity-0 transition">Wrong passcode</div>
+<button onclick="go()" class="w-full bg text-white font-semibold py-2 rounded-lg text-sm hover:opacity-90 transition">Enter</button>
+</div>
+<p class="text-[9px] text-slate-700 mt-3">Created by Kian V</p>
+</div>
+</div>
+
+<!-- ====== APP ====== -->
+<div id="app">
+
+<!-- NAV -->
+<nav class="fixed top-0 w-full z-50 g" style="border-bottom:1px solid rgba(255,255,255,.03)">
+<div class="max-w-6xl mx-auto px-4 py-2.5 flex items-center justify-between">
+<div class="flex items-center gap-2"><img src="https://z-cdn-media.chatglm.cn/files/c4d25cf6-95e6-4ffb-855c-5a49be0569e3.jpg?auth_key=1881512784-a706d6f2bbe046d6b8d4e9b4703c53bb-0-3bc2e23740518d82c457efaf7290f646" class="w-7 h-7 rounded-full object-cover ring-1 ring-indigo-400/15"><span class="font-bold text-indigo-400 text-sm">9-TOPAZ</span></div>
+<div class="hidden md:flex items-center gap-5">
+<a href="#law1" class="navL text-[11px] text-slate-500 hover:text-indigo-400 transition">1st Law</a>
+<a href="#law2" class="navL text-[11px] text-slate-500 hover:text-indigo-400 transition">2nd Law</a>
+<a href="#law3" class="navL text-[11px] text-slate-500 hover:text-indigo-400 transition">3rd Law</a>
+<a href="#energy" class="navL text-[11px] text-slate-500 hover:text-indigo-400 transition">Energy</a>
+<a href="#electricity" class="navL text-[11px] text-slate-500 hover:text-indigo-400 transition">Electricity</a>
+<a href="#circuits" class="navL text-[11px] text-slate-500 hover:text-indigo-400 transition">Circuits</a>
+<a href="#em" class="navL text-[11px] text-slate-500 hover:text-indigo-400 transition">EM Waves</a>
+<a href="#quiz" class="navL text-[11px] text-slate-500 hover:text-indigo-400 transition">Quiz</a>
+</div>
+<button id="mob" class="md:hidden text-slate-500"><span class="iconify text-lg" data-icon="solar:hamburger-menu-bold-duotone"></span></button>
+</div>
+<div id="mobm" class="hidden md:hidden px-4 py-2 space-y-1.5" style="border-top:1px solid rgba(255,255,255,.03)">
+<a href="#law1" class="block text-[11px] text-slate-500 py-0.5">1st Law</a><a href="#law2" class="block text-[11px] text-slate-500 py-0.5">2nd Law</a><a href="#law3" class="block text-[11px] text-slate-500 py-0.5">3rd Law</a><a href="#energy" class="block text-[11px] text-slate-500 py-0.5">Energy</a><a href="#electricity" class="block text-[11px] text-slate-500 py-0.5">Electricity</a><a href="#circuits" class="block text-[11px] text-slate-500 py-0.5">Circuits</a><a href="#em" class="block text-[11px] text-slate-500 py-0.5">EM Waves</a><a href="#quiz" class="block text-[11px] text-slate-500 py-0.5">Quiz</a>
+</div>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="min-h-screen flex items-center justify-center relative pt-12 overflow-hidden">
+<div class="absolute inset-0"><div class="absolute w-80 h-80 bg-indigo-500/[.03] rounded-full blur-3xl top-1/3 left-1/4 float"></div><div class="absolute w-64 h-64 bg-cyan-500/[.03] rounded-full blur-3xl bottom-1/3 right-1/4 float2"></div><div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[360px] h-[360px] border border-indigo-400/[.03] rounded-full" style="animation:spin 28s linear infinite"></div><div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"><div class="w-1.5 h-1.5 bg-indigo-400/20 rounded-full" style="animation:orbit 6s linear infinite"></div></div></div>
+<div class="relative z-10 text-center max-w-3xl mx-auto px-4">
+<div class="anim-up d1"><div class="inline-flex items-center gap-1.5 g2 rounded-full px-3 py-1 mb-5"><div class="w-1.5 h-1.5 bg-indigo-400 rounded-full animate-pulse"></div><span class="text-[9px] text-slate-600 tracking-widest uppercase">Grade 9 · Science</span></div></div>
+<div class="anim-up d2"><img src="https://z-cdn-media.chatglm.cn/files/c4d25cf6-95e6-4ffb-855c-5a49be0569e3.jpg?auth_key=1881512784-a706d6f2bbe046d6b8d4e9b4703c53bb-0-3bc2e23740518d82c457efaf7290f646" class="w-24 h-24 rounded-full object-cover mx-auto mb-5 ring-2 ring-indigo-400/20 glow"></div>
+<h1 class="anim-up d2 text-4xl md:text-6xl font-black tracking-tight mb-1.5"><span class="tg">9-TOPAZ</span></h1>
+<p class="anim-up d3 text-lg text-slate-300 font-light mb-0.5">Newton's Laws of Motion</p>
+<p class="anim-up d3 text-[11px] text-slate-600 mb-4">Law of Inertia · Law of Acceleration · Law of Interaction</p>
+<div class="anim-up d4 flex flex-wrap justify-center gap-2.5 mb-7">
+<div class="g rounded-lg px-3 py-1.5 flex items-center gap-1.5"><span class="iconify text-indigo-400 text-xs" data-icon="solar:user-bold-duotone"></span><span class="text-[10px] text-slate-500">Teacher: <span class="text-indigo-400 font-semibold">Ma'am Alcantara (Michelle)</span></span></div>
+<div class="g rounded-lg px-3 py-1.5 flex items-center gap-1.5"><span class="iconify text-cyan-400 text-xs" data-icon="solar:code-bold-duotone"></span><span class="text-[10px] text-slate-500">Created by: <span class="text-cyan-400 font-semibold">Kian V</span></span></div>
+</div>
+<div class="anim-up d5 flex flex-wrap justify-center gap-2.5">
+<a href="#law1" class="bg text-white text-sm font-semibold px-5 py-2 rounded-lg hover:opacity-90 transition flex items-center gap-1"><span class="iconify" data-icon="solar:rocket-bold-duotone"></span>Start</a>
+<a href="#quiz" class="g px-5 py-2 rounded-lg text-indigo-400 text-sm font-medium hover:bg-indigo-400/[.04] transition" style="border-color:rgba(129,140,248,.15)">Quiz</a>
+</div>
+</div>
+</section>
+
+<!-- ====== 1ST LAW ====== -->
+<section id="law1" class="py-16 sr">
+<div class="max-w-5xl mx-auto px-4">
+<div class="text-center mb-10">
+<div class="inline-flex items-center gap-1.5 g2 rounded-full px-3 py-1 mb-2" style="border-color:rgba(129,140,248,.08)"><div class="w-4 h-4 rounded bg text-[9px] font-bold flex items-center justify-center">1</div><span class="text-[9px] text-indigo-400 tracking-widest uppercase">First Law</span></div>
+<h2 class="text-2xl md:text-3xl font-bold mb-2">Law of <span class="tg">Inertia</span></h2>
+<p class="text-sm text-slate-500 max-w-xl mx-auto">An object at rest stays at rest, and an object in motion stays in motion with the same speed and direction, unless acted upon by an unbalanced external force.</p>
+</div>
+
+<div class="eq g mb-6" style="background:linear-gradient(135deg,rgba(99,102,241,.04),rgba(129,140,248,.02));border-color:rgba(99,102,241,.08);color:#a5b4fc">ΣF = 0 → Δv = 0</div>
+<p class="text-center text-[10px] text-slate-600 mb-8">If net force is zero → no change in velocity</p>
+
+<div class="g rounded-xl p-5 mb-6" style="border-color:rgba(129,140,248,.05)">
+<p class="text-sm text-slate-400"><span class="text-amber-400 font-semibold">💡 Example:</span> A book on a table won't move unless pushed. A rolling ball keeps rolling until friction stops it.</p>
+</div>
+
+<div class="grid md:grid-cols-2 gap-4">
+<div class="g rounded-xl p-5 gH" style="border-color:rgba(129,140,248,.05)">
+<h3 class="font-semibold text-indigo-400 text-sm mb-2">What is Inertia?</h3>
+<p class="text-xs text-slate-400 mb-3">The tendency of an object to resist change in its state of motion. It is <strong class="text-indigo-300">NOT a force</strong> — it's a property of matter.</p>
+<div class="space-y-1"><p class="text-[10px] text-slate-500 flex gap-1.5"><span class="text-indigo-400">✦</span>Mass measures inertia</p><p class="text-[10px] text-slate-500 flex gap-1.5"><span class="text-indigo-400">✦</span>More mass = more inertia</p><p class="text-[10px] text-slate-500 flex gap-1.5"><span class="text-indigo-400">✦</span>No force needed to maintain motion</p></div>
+</div>
+<div class="g rounded-xl p-5 gH" style="border-color:rgba(129,140,248,.05)">
+<h3 class="font-semibold text-indigo-400 text-sm mb-2">Balanced vs Unbalanced</h3>
+<div class="space-y-2"><div class="bg-emerald-400/[.04] border border-emerald-400/[.06] rounded-lg p-2.5"><p class="text-[10px] font-semibold text-emerald-400">Balanced (ΣF = 0)</p><p class="text-[10px] text-slate-500">Forces cancel → no change in motion</p></div><div class="bg-red-400/[.04] border border-red-400/[.06] rounded-lg p-2.5"><p class="text-[10px] font-semibold text-red-400">Unbalanced (ΣF ≠ 0)</p><p class="text-[10px] text-slate-500">Net force exists → object accelerates</p></div></div>
+</div>
+</div>
+</div>
+</section>
+
+<div class="max-w-3xl mx-auto divider"></div>
+
+<!-- ====== 2ND LAW ====== -->
+<section id="law2" class="py-16 sr">
+<div class="max-w-5xl mx-auto px-4">
+<div class="text-center mb-10">
+<div class="inline-flex items-center gap-1.5 g2 rounded-full px-3 py-1 mb-2" style="border-color:rgba(6,182,212,.08)"><div class="w-4 h-4 rounded cb text-white text-[9px] font-bold flex items-center justify-center">2</div><span class="text-[9px] text-cyan-400 tracking-widest uppercase">Second Law</span></div>
+<h2 class="text-2xl md:text-3xl font-bold mb-2">Law of <span class="cg">Acceleration</span></h2>
+<p class="text-sm text-slate-500 max-w-xl mx-auto">Acceleration is directly proportional to net force and inversely proportional to mass.</p>
+</div>
+
+<div class="eq g mb-2" style="background:linear-gradient(135deg,rgba(6,182,212,.04),rgba(34,211,238,.02));border-color:rgba(6,182,212,.08);color:#67e8f9">F = m × a</div>
+<p class="text-center text-[10px] text-slate-600 mb-6"><b class="text-slate-400">F</b> = Force (N) · <b class="text-slate-400">m</b> = Mass (kg) · <b class="text-slate-400">a</b> = Acceleration (m/s²)</p>
+
+<div class="g rounded-xl p-5 mb-6" style="border-color:rgba(6,182,212,.05)">
+<p class="text-sm text-slate-400"><span class="text-amber-400 font-semibold">💡 Example:</span> The harder you kick a ball (more force), the faster it accelerates. A heavier ball accelerates less with the same kick.</p>
+</div>
+
+<div class="grid md:grid-cols-2 gap-4 mb-6">
+<div class="g rounded-xl p-5 gH" style="border-color:rgba(6,182,212,.05)">
+<h3 class="font-semibold text-cyan-400 text-sm mb-2">📈 Direct (F ↔ a)</h3>
+<p class="text-[10px] text-slate-500">Double the force → double the acceleration (mass constant)</p>
+</div>
+<div class="g rounded-xl p-5 gH" style="border-color:rgba(6,182,212,.05)">
+<h3 class="font-semibold text-cyan-400 text-sm mb-2">📉 Inverse (m ↔ a)</h3>
+<p class="text-[10px] text-slate-500">Double the mass → half the acceleration (force constant)</p>
+</div>
+</div>
+
+<!-- F=ma Calculator -->
+<div class="g rounded-xl p-6" style="border-color:rgba(6,182,212,.06)">
+<h3 class="font-semibold text-sm text-cyan-400 mb-4 flex items-center gap-1.5"><span class="iconify" data-icon="solar:calculator-bold-duotone"></span>Interactive F = m × a Calculator</h3>
+<p class="text-[10px] text-slate-600 mb-5">Adjust mass and acceleration to calculate force</p>
+<div class="text-center mb-6">
+<div id="fResult" class="text-4xl font-black tg mb-1">15</div>
+<div class="text-[10px] text-slate-600">Resulting Force (N)</div>
+</div>
+<div class="space-y-4">
+<div><div class="flex justify-between mb-1"><span class="text-[10px] text-slate-500">Mass (kg)</span><span id="mVal" class="text-[10px] text-cyan-400 font-mono font-bold">5 kg</span></div><input type="range" id="mSl" class="sl-c" min="1" max="100" value="5"></div>
+<div><div class="flex justify-between mb-1"><span class="text-[10px] text-slate-500">Acceleration (m/s²)</span><span id="aVal" class="text-[10px] text-cyan-400 font-mono font-bold">3 m/s²</span></div><input type="range" id="aSl" class="sl-c" min="1" max="50" value="3"></div>
+</div>
+</div>
+</div>
+</section>
+
+<div class="max-w-3xl mx-auto divider"></div>
+
+<!-- ====== 3RD LAW ====== -->
+<section id="law3" class="py-16 sr">
+<div class="max-w-5xl mx-auto px-4">
+<div class="text-center mb-10">
+<div class="inline-flex items-center gap-1.5 g2 rounded-full px-3 py-1 mb-2" style="border-color:rgba(244,63,94,.08)"><div class="w-4 h-4 rounded rb text-white text-[9px] font-bold flex items-center justify-center">3</div><span class="text-[9px] text-rose-400 tracking-widest uppercase">Third Law</span></div>
+<h2 class="text-2xl md:text-3xl font-bold mb-2">Law of <span class="rg">Interaction</span></h2>
+<p class="text-sm text-slate-500 max-w-xl mx-auto">For every action, there is an equal and opposite reaction. When one body exerts a force on another, the second exerts an equal force back.</p>
+</div>
+
+<div class="eq g mb-2" style="background:linear-gradient(135deg,rgba(244,63,94,.04),rgba(251,113,133,.02));border-color:rgba(244,63,94,.08);color:#fda4af">F<sub style="font-size:.6em">action</sub> = −F<sub style="font-size:.6em">reaction</sub></div>
+<p class="text-center text-[10px] text-slate-600 mb-6">Equal magnitude · Opposite direction · Act on different objects</p>
+
+<div class="g rounded-xl p-5 mb-6" style="border-color:rgba(244,63,94,.05)">
+<p class="text-sm text-slate-400"><span class="text-amber-400 font-semibold">💡 Example:</span> A rocket propels forward by expelling gas backward. When you push a wall, it pushes back on you.</p>
+</div>
+
+<div class="grid md:grid-cols-3 gap-4">
+<div class="g rounded-xl p-4 gH" style="border-color:rgba(244,63,94,.05)"><div class="text-xl mb-1.5">🚶</div><h4 class="font-bold text-xs mb-0.5">Walking</h4><p class="text-[10px] text-slate-600">Foot pushes ground back → Ground pushes you forward</p></div>
+<div class="g rounded-xl p-4 gH" style="border-color:rgba(244,63,94,.05)"><div class="text-xl mb-1.5">🏊</div><h4 class="font-bold text-xs mb-0.5">Swimming</h4><p class="text-[10px] text-slate-600">Push water back → Water pushes you forward</p></div>
+<div class="g rounded-xl p-4 gH" style="border-color:rgba(244,63,94,.05)"><div class="text-xl mb-1.5">🎈</div><h4 class="font-bold text-xs mb-0.5">Balloon Rocket</h4><p class="text-[10px] text-slate-600">Air out back → Balloon moves forward</p></div>
+</div>
+
+<!-- Summary table -->
+<div class="g rounded-xl p-5 mt-6 overflow-x-auto" style="border-color:rgba(129,140,248,.04)">
+<table class="w-full text-[10px]">
+<thead><tr class="border-b border-white/5"><th class="text-left py-2 px-2 text-slate-600">Feature</th><th class="text-center py-2 px-2 text-indigo-400">1st Law</th><th class="text-center py-2 px-2 text-cyan-400">2nd Law</th><th class="text-center py-2 px-2 text-rose-400">3rd Law</th></tr></thead>
+<tbody class="text-slate-500">
+<tr class="border-b border-white/[.02]"><td class="py-1.5 px-2 font-medium">Equation</td><td class="text-center">ΣF = 0</td><td class="text-center">F = ma</td><td class="text-center">F = −F</td></tr>
+<tr><td class="py-1.5 px-2 font-medium">Keyword</td><td class="text-center">Inertia</td><td class="text-center">F, m, a</td><td class="text-center">Pairs</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<div class="max-w-3xl mx-auto divider"></div>
+
+<!-- ====== FORCE & ENERGY ====== -->
+<section id="energy" class="py-16 sr">
+<div class="max-w-5xl mx-auto px-4">
+<div class="text-center mb-10">
+<h2 class="text-2xl md:text-3xl font-bold mb-2">Force & <span class="yg">Energy</span></h2>
+<p class="text-sm text-slate-500 max-w-xl mx-auto">Understanding the relationship between forces that act on objects and the energy that drives change.</p>
+</div>
+
+<!-- Forces -->
+<div class="grid md:grid-cols-2 lg:grid-cols-4 gap-3 mb-10">
+<div class="g rounded-xl p-4 gH" style="border-color:rgba(255,255,255,.03)"><h4 class="text-xs font-bold text-blue-400 mb-1">Gravitational Force</h4><p class="text-[10px] text-slate-600">Attractive force between objects with mass. F = G(m₁m₂)/r²</p></div>
+<div class="g rounded-xl p-4 gH" style="border-color:rgba(255,255,255,.03)"><h4 class="text-xs font-bold text-purple-400 mb-1">Magnetic Force</h4><p class="text-[10px] text-slate-600">Attraction/repulsion between magnets. Like poles repel, opposite attract.</p></div>
+<div class="g rounded-xl p-4 gH" style="border-color:rgba(255,255,255,.03)"><h4 class="text-xs font-bold text-amber-400 mb-1">Electrostatic Force</h4><p class="text-[10px] text-slate-600">Force between charged objects. Coulomb's Law: F = k(q₁q₂)/r²</p></div>
+<div class="g rounded-xl p-4 gH" style="border-color:rgba(255,255,255,.03)"><h4 class="text-xs font-bold text-rose-400 mb-1">Friction Force</h4><p class="text-[10px] text-slate-600">Opposes motion between surfaces. Static and kinetic friction.</p></div>
+</div>
+
+<!-- Energy -->
+<h3 class="font-bold text-lg mb-1">What is Energy?</h3>
+<p class="text-xs text-slate-500 mb-6">Energy is the capacity to do work. It cannot be created or destroyed — only transformed. This is the <strong class="text-amber-300">Law of Conservation of Energy</strong>.</p>
+
+<div class="grid md:grid-cols-3 gap-4 mb-10">
+<div class="g rounded-xl p-5 gH" style="border-color:rgba(255,255,255,.03)">
+<div class="eq text-sm !p-2 !mb-3" style="color:#fbbf24;background:rgba(251,191,36,.04);border-color:rgba(251,191,36,.08)">PE = mgh</div>
+<h4 class="font-bold text-xs mb-1">Potential Energy</h4>
+<p class="text-[10px] text-slate-600">Energy stored due to position or state. Gravitational PE depends on height.</p>
+</div>
+<div class="g rounded-xl p-5 gH" style="border-color:rgba(255,255,255,.03)">
+<div class="eq text-sm !p-2 !mb-3" style="color:#818cf8;background:rgba(129,140,248,.04);border-color:rgba(129,140,248,.08)">KE = ½mv²</div>
+<h4 class="font-bold text-xs mb-1">Kinetic Energy</h4>
+<p class="text-[10px] text-slate-600">Energy of motion. Depends on mass and velocity squared.</p>
+</div>
+<div class="g rounded-xl p-5 gH" style="border-color:rgba(255,255,255,.03)">
+<div class="eq text-sm !p-2 !mb-3" style="color:#fb923c;background:rgba(249,115,22,.04);border-color:rgba(249,115,22,.08)">Q = mcΔT</div>
+<h4 class="font-bold text-xs mb-1">Thermal Energy</h4>
+<p class="text-[10px] text-slate-600">Internal energy due to kinetic energy of atoms/molecules.</p>
+</div>
+</div>
+
+<!-- Transformations -->
+<h3 class="font-semibold text-sm mb-4">Energy Transformation</h3>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-10">
+<div class="g rounded-xl p-4 text-center" style="border-color:rgba(255,255,255,.03)"><div class="text-lg mb-1">☀️ → ⚡</div><p class="text-[10px] text-slate-500">Light → Electrical</p></div>
+<div class="g rounded-xl p-4 text-center" style="border-color:rgba(255,255,255,.03)"><div class="text-lg mb-1">🔋 → 🏃</div><p class="text-[10px] text-slate-500">Chemical → Kinetic</p></div>
+<div class="g rounded-xl p-4 text-center" style="border-color:rgba(255,255,255,.03)"><div class="text-lg mb-1">💧 → 💡</div><p class="text-[10px] text-slate-500">Potential → Light + Heat</p></div>
+</div>
+
+<!-- Key Formulas -->
+<h3 class="font-semibold text-sm mb-4">Key Formulas</h3>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-10">
+<div class="g rounded-xl p-3 text-center" style="border-color:rgba(255,255,255,.03)"><div class="font-mono text-xs font-bold text-amber-400 mb-0.5">PE = mgh</div><p class="text-[9px] text-slate-600">Potential Energy</p></div>
+<div class="g rounded-xl p-3 text-center" style="border-color:rgba(255,255,255,.03)"><div class="font-mono text-xs font-bold text-indigo-400 mb-0.5">KE = ½mv²</div><p class="text-[9px] text-slate-600">Kinetic Energy</p></div>
+<div class="g rounded-xl p-3 text-center" style="border-color:rgba(255,255,255,.03)"><div class="font-mono text-xs font-bold text-cyan-400 mb-0.5">W = F×d</div><p class="text-[9px] text-slate-600">Work</p></div>
+<div class="g rounded-xl p-3 text-center" style="border-color:rgba(255,255,255,.03)"><div class="font-mono text-xs font-bold text-rose-400 mb-0.5">P = W/t</div><p class="text-[9px] text-slate-600">Power</p></div>
+</div>
+
+<!-- Work-Energy Theorem -->
+<div class="g rounded-xl p-6" style="border-color:rgba(251,191,36,.06);background:linear-gradient(135deg,rgba(251,191,36,.02),transparent)">
+<h3 class="font-bold text-sm text-amber-400 mb-2">The Work-Energy Theorem</h3>
+<p class="text-xs text-slate-500 mb-3">Net work = change in kinetic energy:</p>
+<div class="font-mono text-sm font-bold text-amber-300 text-center mb-2">W<sub>net</sub> = ΔKE = ½mv<sub>f</sub>² − ½mv<sub>i</sub>²</div>
+<p class="text-[10px] text-slate-600">This connects force, displacement, and energy — a powerful tool for solving problems.</p>
+</div>
+</div>
+</section>
+
+<div class="max-w-3xl mx-auto divider"></div>
+
+<!-- ====== ELECTRICITY ====== -->
+<section id="electricity" class="py-16 sr">
+<div class="max-w-5xl mx-auto px-4">
+<div class="text-center mb-10">
+<h2 class="text-2xl md:text-3xl font-bold mb-2"><span class="tg">Electricity</span></h2>
+<p class="text-sm text-slate-500 max-w-xl mx-auto">Electric Current — the flow of charge that powers our modern world.</p>
+</div>
+
+<div class="g rounded-xl p-5 mb-6" style="border-color:rgba(255,255,255,.03)">
+<h3 class="font-bold text-sm mb-2">What is Electric Current?</h3>
+<p class="text-xs text-slate-500 mb-3">The rate of flow of electric charge through a conductor, measured in Amperes (A). Voltage creates an electric field that causes free electrons to drift.</p>
+<div class="eq text-sm !p-2.5 mb-2" style="color:#818cf8;background:rgba(129,140,248,.03);border-color:rgba(129,140,248,.06)">I = Q / t</div>
+<p class="text-[10px] text-slate-600 text-center">Current = Charge ÷ Time · 1 A = 1 C/s</p>
+</div>
+
+<div class="grid md:grid-cols-3 gap-3 mb-6">
+<div class="g rounded-xl p-4 gH" style="border-color:rgba(255,255,255,.03)"><h4 class="text-xs font-bold text-indigo-400 mb-1">Voltage (V)</h4><p class="text-[10px] text-slate-600">Electric potential difference — the "push" that drives current. Measured in Volts.</p></div>
+<div class="g rounded-xl p-4 gH" style="border-color:rgba(255,255,255,.03)"><h4 class="text-xs font-bold text-cyan-400 mb-1">Resistance (R)</h4><p class="text-[10px] text-slate-600">Opposition to current flow. Measured in Ohms (Ω). Depends on material, length, area, temperature.</p></div>
+<div class="g rounded-xl p-4 gH" style="border-color:rgba(255,255,255,.03)"><h4 class="text-xs font-bold text-amber-400 mb-1">AC vs DC</h4><p class="text-[10px] text-slate-600">DC flows one way (batteries). AC reverses direction (wall outlets).</p></div>
+</div>
+
+<!-- Ohm's Law Calculator -->
+<div class="g rounded-xl p-6 mb-6" style="border-color:rgba(129,140,248,.05)">
+<h3 class="font-semibold text-sm text-indigo-400 mb-4 flex items-center gap-1.5"><span class="iconify" data-icon="solar:calculator-bold-duotone"></span>Ohm's Law Calculator</h3>
+<div class="eq text-sm !p-2 mb-4" style="color:#818cf8;background:rgba(129,140,248,.03);border-color:rgba(129,140,248,.06)">V = I × R</div>
+<div class="text-center mb-5"><div id="vResult" class="text-3xl font-black tg">10</div><div class="text-[10px] text-slate-600">Voltage (V)</div></div>
+<div class="space-y-4">
+<div><div class="flex justify-between mb-1"><span class="text-[10px] text-slate-500">Current (A)</span><span id="iVal" class="text-[10px] text-indigo-400 font-mono font-bold">2 A</span></div><input type="range" id="iSl" class="sl-i" min="0.1" max="20" step="0.1" value="2"></div>
+<div><div class="flex justify-between mb-1"><span class="text-[10px] text-slate-500">Resistance (Ω)</span><span id="rVal" class="text-[10px] text-indigo-400 font-mono font-bold">5 Ω</span></div><input type="range" id="rSl" class="sl-i" min="1" max="100" value="5"></div>
+</div>
+</div>
+
+<!-- Power -->
+<div class="grid md:grid-cols-3 gap-3 mb-6">
+<div class="g rounded-xl p-3 text-center" style="border-color:rgba(255,255,255,.03)"><div class="font-mono text-xs font-bold text-indigo-400">P = VI</div><p class="text-[9px] text-slate-600">Power</p></div>
+<div class="g rounded-xl p-3 text-center" style="border-color:rgba(255,255,255,.03)"><div class="font-mono text-xs font-bold text-cyan-400">P = I²R</div><p class="text-[9px] text-slate-600">Alt Form</p></div>
+<div class="g rounded-xl p-3 text-center" style="border-color:rgba(255,255,255,.03)"><div class="font-mono text-xs font-bold text-rose-400">P = V²/R</div><p class="text-[9px] text-slate-600">Alt Form</p></div>
+</div>
+
+<!-- Electron Flow -->
+<div class="g rounded-xl p-5" style="border-color:rgba(255,255,255,.03)">
+<h3 class="font-semibold text-xs text-slate-400 mb-3">Electron Flow Visualization</h3>
+<div class="flex items-center justify-between text-[10px] text-slate-600 mb-2"><span class="text-red-400 font-bold">+</span><span class="flex-1 mx-2"><div class="wire"><div class="dot bg-indigo-400" style="animation:flow 1.5s linear infinite;box-shadow:0 0 6px rgba(129,140,248,.5)"></div></div></div><span class="text-blue-400 font-bold">−</span></div>
+<p class="text-[9px] text-slate-700 text-center">Conventional Current: + → −</p>
+</div>
+</div>
+</section>
+
+<div class="max-w-3xl mx-auto divider"></div>
+
+<!-- ====== CIRCUITS ====== -->
+<section id="circuits" class="py-16 sr">
+<div class="max-w-5xl mx-auto px-4">
+<div class="text-center mb-10">
+<h2 class="text-2xl md:text-3xl font-bold mb-2">Electric <span class="cg">Circuits</span></h2>
+<p class="text-sm text-slate-500">Closed loops through which electric current flows to perform useful work.</p>
+</div>
+
+<!-- Components -->
+<div class="grid grid-cols-3 md:grid-cols-6 gap-2 mb-8">
+<div class="g rounded-lg p-2.5 text-center" style="border-color:rgba(255,255,255,.02)"><div class="text-base mb-0.5">🔋</div><p class="text-[8px] text-slate-600">Battery</p></div>
+<div class="g rounded-lg p-2.5 text-center" style="border-color:rgba(255,255,255,.02)"><div class="text-base mb-0.5">💡</div><p class="text-[8px] text-slate-600">Bulb</p></div>
+<div class="g rounded-lg p-2.5 text-center" style="border-color:rgba(255,255,255,.02)"><div class="text-base mb-0.5">🔌</div><p class="text-[8px] text-slate-600">Switch</p></div>
+<div class="g rounded-lg p-2.5 text-center" style="border-color:rgba(255,255,255,.02)"><div class="text-base mb-0.5">⚙️</div><p class="text-[8px] text-slate-600">Resistor</p></div>
+<div class="g rounded-lg p-2.5 text-center" style="border-color:rgba(255,255,255,.02)"><div class="text-base mb-0.5">📏</div><p class="text-[8px] text-slate-600">Ammeter</p></div>
+<div class="g rounded-lg p-2.5 text-center" style="border-color:rgba(255,255,255,.02)"><div class="text-base mb-0.5">📊</div><p class="text-[8px] text-slate-600">Voltmeter</p></div>
+</div>
+
+<!-- Series vs Parallel -->
+<div class="grid md:grid-cols-2 gap-4 mb-8">
+<div class="g rounded-xl p-5" style="border-color:rgba(129,140,248,.05)">
+<h3 class="font-bold text-indigo-400 text-sm mb-3">Series Circuit</h3>
+<p class="text-[10px] text-slate-500 mb-3">One path for current</p>
+<div class="space-y-1.5 text-[10px] text-slate-500">
+<p><span class="text-indigo-400">✦</span> Same current: I<sub>t</sub> = I₁ = I₂</p>
+<p><span class="text-indigo-400">✦</span> Voltage divides: V<sub>t</sub> = V₁ + V₂</p>
+<p><span class="text-indigo-400">✦</span> R<sub>t</sub> = R₁ + R₂</p>
+<p><span class="text-rose-400">✦</span> If one fails, all stop</p>
+</div>
+</div>
+<div class="g rounded-xl p-5" style="border-color:rgba(6,182,212,.05)">
+<h3 class="font-bold text-cyan-400 text-sm mb-3">Parallel Circuit</h3>
+<p class="text-[10px] text-slate-500 mb-3">Multiple paths for current</p>
+<div class="space-y-1.5 text-[10px] text-slate-500">
+<p><span class="text-cyan-400">✦</span> Same voltage: V = V₁ = V₂</p>
+<p><span class="text-cyan-400">✦</span> Current divides: I<sub>t</sub> = I₁ + I₂</p>
+<p><span class="text-cyan-400">✦</span> 1/R<sub>t</sub> = 1/R₁ + 1/R₂</p>
+<p><span class="text-emerald-400">✦</span> If one fails, others continue</p>
+</div>
+</div>
+</div>
+
+<!-- Comparison Table -->
+<div class="g rounded-xl overflow-hidden" style="border-color:rgba(255,255,255,.03)">
+<div class="overflow-x-auto">
+<table class="w-full text-[10px]">
+<thead><tr class="bg-white/[.02]"><th class="text-left py-2 px-3 text-slate-600 font-semibold">Property</th><th class="text-center py-2 px-3 text-indigo-400 font-semibold">Series</th><th class="text-center py-2 px-3 text-cyan-400 font-semibold">Parallel</th></tr></thead>
+<tbody class="text-slate-500">
+<tr class="border-t border-white/[.02]"><td class="py-1.5 px-3 font-medium text-slate-600">Current</td><td class="text-center">Same throughout</td><td class="text-center">Divides</td></tr>
+<tr class="border-t border-white/[.02]"><td class="py-1.5 px-3 font-medium text-slate-600">Voltage</td><td class="text-center">Divides</td><td class="text-center">Same across branches</td></tr>
+<tr class="border-t border-white/[.02]"><td class="py-1.5 px-3 font-medium text-slate-600">Resistance</td><td class="text-center">R = R₁+R₂ (↑)</td><td class="text-center">1/R = 1/R₁+1/R₂ (↓)</td></tr>
+<tr class="border-t border-white/[.02]"><td class="py-1.5 px-3 font-medium text-slate-600">Failure</td><td class="text-center text-rose-400">All stop</td><td class="text-center text-emerald-400">Others continue</td></tr>
+<tr class="border-t border-white/[.02]"><td class="py-1.5 px-3 font-medium text-slate-600">Example</td><td class="text-center">Old Christmas lights</td><td class="text-center">Household wiring</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+
+<div class="max-w-3xl mx-auto divider"></div>
+
+<!-- ====== DATA ANALYSIS ====== -->
+<section id="data" class="py-16 sr">
+<div class="max-w-5xl mx-auto px-4">
+<div class="text-center mb-10">
+<h2 class="text-2xl md:text-3xl font-bold mb-2">Interpreting <span class="tg">Patterns in Data</span></h2>
+<p class="text-sm text-slate-500">Learn to read, analyze, and draw conclusions from graphs, tables, and scientific data.</p>
+</div>
+
+<div class="grid md:grid-cols-3 gap-4 mb-8">
+<div class="g rounded-xl p-4 gH" style="border-color:rgba(16,185,129,.05)"><h4 class="text-xs font-bold text-emerald-400 mb-1">Positive Correlation</h4><p class="text-[10px] text-slate-600">As one variable ↑, the other ↑ too. Example: Force and acceleration.</p></div>
+<div class="g rounded-xl p-4 gH" style="border-color:rgba(239,68,68,.05)"><h4 class="text-xs font-bold text-red-400 mb-1">Negative Correlation</h4><p class="text-[10px] text-slate-600">As one variable ↑, the other ↓. Example: Distance from light and brightness.</p></div>
+<div class="g rounded-xl p-4 gH" style="border-color:rgba(255,255,255,.03)"><h4 class="text-xs font-bold text-slate-400 mb-1">No Correlation</h4><p class="text-[10px] text-slate-600">No relationship. Points are scattered randomly.</p></div>
+</div>
+
+<!-- Steps -->
+<h3 class="font-semibold text-sm mb-4">Steps to Interpret Scientific Data</h3>
+<div class="grid grid-cols-2 md:grid-cols-5 gap-2 mb-4">
+<div class="g rounded-lg p-3 text-center" style="border-color:rgba(255,255,255,.02)"><div class="text-base font-black text-indigo-400">1</div><p class="text-[9px] text-slate-600 mt-0.5">Observe</p></div>
+<div class="g rounded-lg p-3 text-center" style="border-color:rgba(255,255,255,.02)"><div class="text-base font-black text-cyan-400">2</div><p class="text-[9px] text-slate-600 mt-0.5">Identify Trends</p></div>
+<div class="g rounded-lg p-3 text-center" style="border-color:rgba(255,255,255,.02)"><div class="text-base font-black text-amber-400">3</div><p class="text-[9px] text-slate-600 mt-0.5">Find Patterns</p></div>
+<div class="g rounded-lg p-3 text-center" style="border-color:rgba(255,255,255,.02)"><div class="text-base font-black text-rose-400">4</div><p class="text-[9px] text-slate-600 mt-0.5">Relate & Explain</p></div>
+<div class="g rounded-lg p-3 text-center col-span-2 md:col-span-1" style="border-color:rgba(255,255,255,.02)"><div class="text-base font-black text-emerald-400">5</div><p class="text-[9px] text-slate-600 mt-0.5">Conclude</p></div>
+</div>
+</div>
+</section>
+
+<div class="max-w-3xl mx-auto divider"></div>
+
+<!-- ====== EM SPECTRUM ====== -->
+<section id="em" class="py-16 sr">
+<div class="max-w-5xl mx-auto px-4">
+<div class="text-center mb-10">
+<h2 class="text-2xl md:text-3xl font-bold mb-2"><span class="rg">Electromagnetic</span> Spectrum</h2>
+<p class="text-sm text-slate-500">Waves of electric and magnetic fields traveling at the speed of light.</p>
+</div>
+
+<div class="g rounded-xl p-5 mb-6" style="border-color:rgba(244,63,94,.04)">
+<p class="text-xs text-slate-500 mb-3">EM waves are transverse, travel at <b class="text-slate-300">c ≈ 3 × 10⁸ m/s</b> in vacuum, don't need a medium, and carry energy (higher f = higher energy).</p>
+<div class="eq text-sm !p-2" style="color:#fda4af;background:rgba(244,63,94,.03);border-color:rgba(244,63,94,.06)">c = λ × f</div>
+<p class="text-[10px] text-slate-600 text-center mt-1">As wavelength ↑, frequency ↓</p>
+</div>
+
+<!-- Spectrum Bar -->
+<div class="mb-6">
+<div class="flex justify-between text-[8px] text-slate-700 mb-1"><span>← Long λ / Low f / Low energy</span><span>Short λ / High f / High energy →</span></div>
+<div class="em-bar">
+<div style="background:#ef4444" title="Radio"></div>
+<div style="background:#f97316" title="Micro"></div>
+<div style="background:#eab308" title="IR"></div>
+<div style="background:linear-gradient(90deg,#ef4444,#f97316,#eab308,#22c55e,#06b6d4,#3b82f6,#8b5cf6)" title="Visible"></div>
+<div style="background:#8b5cf6" title="UV"></div>
+<div style="background:#6366f1" title="X-Ray"></div>
+<div style="background:#ec4899" title="Gamma"></div>
+</div>
+</div>
+
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-3 mb-6">
+<div class="g rounded-xl p-4 gH" style="border-color:rgba(255,255,255,.02)"><div class="text-lg mb-1">📻</div><h4 class="text-[10px] font-bold text-red-400">Radio Waves</h4><p class="text-[9px] text-slate-600">λ > 1m · Broadcasting, MRI</p></div>
+<div class="g rounded-xl p-4 gH" style="border-color:rgba(255,255,255,.02)"><div class="text-lg mb-1">📡</div><h4 class="text-[10px] font-bold text-orange-400">Microwaves</h4><p class="text-[9px] text-slate-600">1mm–1m · Cooking, Wi-Fi</p></div>
+<div class="g rounded-xl p-4 gH" style="border-color:rgba(255,255,255,.02)"><div class="text-lg mb-1">🔥</div><h4 class="text-[10px] font-bold text-yellow-400">Infrared</h4><p class="text-[9px] text-slate-600">700nm–1mm · Heat, remotes</p></div>
+<div class="g rounded-xl p-4 gH" style="border-color:rgba(255,255,255,.02)"><div class="text-lg mb-1">🌈</div><h4 class="text-[10px] font-bold text-emerald-400">Visible Light</h4><p class="text-[9px] text-slate-600">400–700nm · Only EM we see</p></div>
+<div class="g rounded-xl p-4 gH" style="border-color:rgba(255,255,255,.02)"><div class="text-lg mb-1">☀️</div><h4 class="text-[10px] font-bold text-violet-400">Ultraviolet</h4><p class="text-[9px] text-slate-600">10–400nm · Sunburn, sterilization</p></div>
+<div class="g rounded-xl p-4 gH" style="border-color:rgba(255,255,255,.02)"><div class="text-lg mb-1">🩻</div><h4 class="text-[10px] font-bold text-indigo-400">X-Rays</h4><p class="text-[9px] text-slate-600">0.01–10nm · Medical imaging</p></div>
+</div>
+<div class="g rounded-xl p-3 text-center" style="border-color:rgba(236,72,153,.06)"><div class="text-lg">☢️</div><h4 class="text-[10px] font-bold text-pink-400">Gamma Rays</h4><p class="text-[9px] text-slate-600">λ &lt; 0.01nm · Highest energy. Cancer treatment, nuclear reactions.</p></div>
+</div>
+</section>
+
+<div class="max-w-3xl mx-auto divider"></div>
+
+<!-- ====== QUIZ ====== -->
+<section id="quiz" class="py-16 sr">
+<div class="max-w-2xl mx-auto px-4">
+<div class="text-center mb-10">
+<h2 class="text-2xl md:text-3xl font-bold mb-1">Test Your <span class="tg">Knowledge</span></h2>
+</div>
+<div id="qC" class="g rounded-2xl p-6" style="border-color:rgba(129,140,248,.04)"></div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="py-8 border-t border-white/[.02]">
+<div class="max-w-5xl mx-auto px-4 flex flex-col items-center gap-3">
+<div class="flex items-center gap-2"><img src="https://z-cdn-media.chatglm.cn/files/c4d25cf6-95e6-4ffb-855c-5a49be0569e3.jpg?auth_key=1881512784-a706d6f2bbe046d6b8d4e9b4703c53bb-0-3bc2e23740518d82c457efaf7290f646" class="w-7 h-7 rounded-full object-cover ring-1 ring-indigo-400/15"><span class="font-bold text-indigo-400 text-xs">9-TOPAZ</span></div>
+<p class="text-[9px] text-slate-700 text-center">This website is officially made for Grade 9 Topaz. Created by Kiann.</p>
+<p class="text-[8px] text-slate-800">© 2025 · All rights reserved.</p>
+</div>
+</footer>
+
+</div><!-- /app -->
+
+<script>
+// LOGIN
+const PW='4421topaz';const pc=document.getElementById('pc');const er=document.getElementById('err');document.body.style.overflow='hidden';pc.focus();
+function go(){if(pc.value.trim()===PW){document.getElementById('gate').classList.add('off');document.getElementById('app').classList.add('on');document.body.style.overflow='auto'}else{pc.classList.add('err');er.style.opacity='1';setTimeout(()=>{pc.classList.remove('err');pc.value='';pc.focus()},600);setTimeout(()=>er.style.opacity='0',2e3)}}
+pc.onkeydown=e=>{if(e.key==='Enter')go();else{er.style.opacity='0';pc.classList.remove('err')}};
+
+// NAV
+document.getElementById('mob').onclick=()=>document.getElementById('mobm').classList.toggle('hidden');
+document.querySelectorAll('#mobm a').forEach(a=>a.onclick=()=>document.getElementById('mobm').classList.add('hidden'));
+
+// SCROLL REVEAL
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('sv')}),{threshold:.05});
+document.querySelectorAll('.sr').forEach(e=>io.observe(e));
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{e.preventDefault();document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth',block:'start'})})});
+
+// F=ma CALC
+const mS=document.getElementById('mSl'),aS=document.getElementById('aSl');
+function calcF(){const m=+mS.value,a=+aS.value;document.getElementById('mVal').textContent=m+' kg';document.getElementById('aVal').textContent=a+' m/s²';document.getElementById('fResult').textContent=(m*a).toFixed(0)}
+mS.oninput=calcF;aS.oninput=calcF;
+
+// OHM CALC
+const iS=document.getElementById('iSl'),rS=document.getElementById('rSl');
+function calcV(){const i=+iS.value,r=+rS.value;document.getElementById('iVal').textContent=i+' A';document.getElementById('rVal').textContent=r+' Ω';document.getElementById('vResult').textContent=(i*r).toFixed(1)}
+iS.oninput=calcV;rS.oninput=calcV;
+
+// QUIZ
+const Q=[{q:'What does the Law of Inertia state?',o:['Objects always come to rest naturally','An object at rest stays at rest unless acted upon by an external force','Heavier objects move faster','All objects rotate'],a:1},{q:'What is the equation for Newton\'s 2nd Law?',o:['F=m/a','F=m×a','F=a/m','F=m+a'],a:1},{q:'A 10kg object with 40N force — acceleration?',o:['0.25 m/s²','4 m/s²','400 m/s²','2.5 m/s²'],a:1},{q:'"For every action there is an equal and opposite reaction" is the:',o:['1st Law','2nd Law','3rd Law','Law of Inertia'],a:2},{q:'What measures inertia?',o:['Velocity','Acceleration','Mass','Force'],a:2},{q:'What is the unit of force?',o:['Kilogram','m/s²','Newton','Joule'],a:2},{q:'If mass doubles (same force), acceleration:',o:['Doubles','Halves','Same','Quadruples'],a:1},{q:'Which is the correct Ohm\'s Law equation?',o:['V=IR','V=I/R','V=R/I','I=VR'],a:0}];
+let ci=0,sc=0,an=false;
+function rq(){const c=document.getElementById('qC');if(ci>=Q.length){const p=Math.round(sc/Q.length*100);let e='🎉',m='Newton expert!';if(p<50){e='😔';m='Study more!'}else if(p<80){e='👍';m='Almost there!'}c.innerHTML=`<div class="text-center py-4"><div class="text-4xl mb-2">${e}</div><h3 class="font-bold text-lg mb-0.5">${sc}/${Q.length}</h3><p class="text-indigo-400 font-semibold text-xs">${p}%</p><p class="text-[10px] text-slate-600 mb-4">${m}</p><button onclick="ri()" class="bg text-white font-semibold px-5 py-2 rounded-lg text-xs hover:opacity-90 transition">Retry</button></div>`;return}const q=Q[ci];an=false;c.innerHTML=`<div class="flex justify-between mb-3"><span class="text-[9px] text-slate-700">${ci+1}/${Q.length}</span><span class="text-[9px] text-indigo-400 font-semibold">${sc}/${Q.length}</span></div><div class="w-full bg-white/[.03] rounded-full h-0.5 mb-5"><div class="bg h-0.5 rounded-full transition-all" style="width:${ci/Q.length*100}%"></div></div><p class="font-semibold text-xs mb-4 leading-relaxed">${q.q}</p><div class="space-y-1.5">${q.o.map((o,i)=>`<button onclick="ck(${i})" class="qq w-full text-left g rounded-lg px-3.5 py-2.5 text-[11px] text-slate-400 border border-white/[.04] flex items-center gap-2"><span class="w-5 h-5 rounded bg-white/[.03] flex items-center justify-center text-[9px] font-bold text-slate-600 shrink-0">${'ABCD'[i]}</span>${o}</button>`).join('')}</div>`}
+function ck(s){if(an)return;an=true;const q=Q[ci],os=document.querySelectorAll('.qq');os.forEach((o,i)=>{o.classList.add('done');o.style.pointerEvents='none';if(i===q.a){o.classList.add('ok');o.style.borderColor='#10b981';o.style.background='rgba(16,185,129,.05)'}else if(i===s){o.classList.add('no');o.style.borderColor='#ef4444';o.style.background='rgba(239,68,68,.05)'}});if(s===q.a)sc++;setTimeout(()=>{ci++;rq()},1e3)}
+function ri(){ci=0;sc=0;rq()}rq();
+</script>
+</body>
+</html>
